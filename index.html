@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#f1f3f0">
+<meta name="theme-color" content="#f5f6f8">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Ore">
@@ -131,6 +131,38 @@ nav svg{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:1.8;st
 .sub{margin:0;padding:10px 0 8px;font-size:14px;color:var(--mu)}
 .sw.tight{padding-bottom:6px}
 @media (prefers-reduced-motion:reduce){.tg,.tg::after,.am{transition:none}}
+/* Restyling v6 */
+:root{--bg:#f5f6f8;--ink:#101828;--mu:#667085;--ln:#e7eaf0;--sh:0 1px 2px rgba(16,24,40,.05),0 10px 28px -16px rgba(16,24,40,.2)}
+:root[data-theme="dark"]{--bg:#0c1117;--sf:#151c25;--ink:#e8edf3;--mu:#8e9bab;--ln:#232d39;--sh:0 1px 2px rgba(0,0,0,.4),0 10px 28px -16px rgba(0,0,0,.7)}
+button{transition:transform .12s,background .15s,opacity .15s}
+.ib:active,.pill:active,.punch:active,.btn2:active,.ap:active,nav button:active{transform:scale(.96)}
+header{padding:16px 18px 12px;background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:blur(14px)}
+.ib{background:var(--sf);border:0;box-shadow:var(--sh);width:40px;height:40px}
+.pill{height:40px;padding:0 16px;background:var(--ac);color:var(--on);box-shadow:var(--sh)}
+main{padding:2px 16px 130px}
+.hero{background:color-mix(in srgb,var(--ac) 78%,#000);color:#fff;border-radius:26px;padding:20px;box-shadow:var(--sh)}
+.hero .big{font-size:64px}
+.hero .strip{background:rgba(255,255,255,.2)}
+.punch{background:#fff;color:color-mix(in srgb,var(--ac) 65%,#000);height:60px;border-radius:18px;font-size:18px;box-shadow:0 10px 22px -12px rgba(0,0,0,.55)}
+.sm{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;border:0;margin:0 0 16px}
+.sm div,.sm div:first-child{background:var(--sf);border:0;border-radius:18px;padding:12px 14px;box-shadow:var(--sh)}
+.sm b{font-size:23px}
+#list{background:var(--sf);border-radius:22px;box-shadow:var(--sh);padding:4px 16px 6px}
+.dr,.dr:last-child{border-bottom:0}
+.dr:first-child,.wk+.dr{border-top:0}
+.wk{display:flex;justify-content:space-between;font-size:12.5px;font-weight:600;color:var(--mu);padding:14px 0 6px}
+.dr.today{margin:0 -16px;padding:0 16px;border-radius:14px;border-top-color:transparent;background:color-mix(in srgb,var(--ac) 10%,transparent)}
+.rw{min-height:60px}
+.strip{height:8px}
+.sg{background:color-mix(in srgb,var(--t1) 8%,var(--sf));border-left:0;box-shadow:inset 4px 0 0 var(--t1);border-radius:14px;padding:12px 14px}
+.sg.b{background:color-mix(in srgb,var(--t2) 8%,var(--sf));box-shadow:inset 4px 0 0 var(--t2)}
+input[type=time],input[type=text],input[type=number]{height:50px;border-radius:14px;background:var(--bg)}
+nav{left:12px;right:12px;bottom:calc(10px + env(safe-area-inset-bottom,0px));padding:0;border:1px solid var(--ln);border-radius:24px;background:color-mix(in srgb,var(--sf) 90%,transparent);backdrop-filter:blur(14px);box-shadow:0 14px 34px -14px rgba(16,24,40,.35)}
+nav button{height:58px;margin:4px;border-radius:20px}
+nav button.on{background:color-mix(in srgb,var(--ac) 14%,transparent)}
+.toast{bottom:106px}
+.gp,.am{border:0;box-shadow:var(--sh);border-radius:22px}
+.am{border-radius:20px}
 </style>
 </head>
 <body>
@@ -181,7 +213,7 @@ function applyCfg(){
   const dark=cfg.theme==="dark"||(cfg.theme==="auto"&&matchMedia("(prefers-color-scheme: dark)").matches);
   r.setAttribute("data-theme",dark?"dark":"light");
   r.style.setProperty("--on",lum(dark?p[1]:p[0])>.55?"#08130f":"#fff");
-  document.querySelector("meta[name=theme-color]").content=dark?"#0f1513":"#f1f3f0";
+  document.querySelector("meta[name=theme-color]").content=dark?"#0c1117":"#f5f6f8";
 }
 matchMedia("(prefers-color-scheme: dark)").addEventListener("change",()=>applyCfg());
 let now=new Date(),cur={y:now.getFullYear(),m:now.getMonth()},openDay=null,tab="m";
@@ -240,11 +272,13 @@ function stats(){
   $("stats").innerHTML=a.map(x=>'<div><b class="num">'+x[0]+'</b><span>'+x[1]+'</span></div>').join("");
 }
 function field(d,i,val,lbl){return '<div><label>'+lbl+'</label><div class="f'+(val?" has":"")+'"><input type="time" data-d="'+d+'" data-i="'+i+'" value="'+val+'"><button class="now" data-d="'+d+'" data-i="'+i+'">'+(i%2?"Ora":STD()[i])+'</button></div></div>'}
+function wkHead(d,w){const e=Math.min(dim(),d+(w===0?0:7-w));let t=0;for(let i=d;i<=e;i++)t+=dayTot(i);return'<div class="wk"><span>Settimana '+(e>d?d+"–"+e:d)+'</span><span class="num">'+(t?fmt(t):"")+'</span></div>'}
 function list(){
   let out="";
   for(let d=1;d<=dim();d++){
     const w=new Date(cur.y,cur.m,d).getDay(),v=get(d),s=dayTot(d),any=v.some(x=>x),td=isCur()&&d===now.getDate();
     const tms=[[v[0],v[1]],[v[2],v[3]]].map(p=>(p[0]||p[1])?'<span class="num">'+(p[0]||"--:--")+" – "+(p[1]||"--:--")+'</span>':"").join("");
+    if(d===1||w===1)out+=wkHead(d,w);
     out+='<div class="dr'+(cfg.we.includes(w)?" we":"")+(td?" today":"")+(any?"":" empty")+(openDay===d?" open":"")+'" id="d'+d+'"><button class="rw" data-t="'+d+'"><span class="dn"><b>'+d+'</b><small>'+GG[w].toLowerCase()+'</small></span><span class="mid">'+(any?'<div class="strip">'+strip(v,null)+'</div><div class="tm">'+tms+'</div>':"")+'</span><span class="tt num">'+(s?fmt(s):"")+'</span></button>'+
     '<div class="ed"><div><div class="ei">'+[0,1].map(k=>'<div class="sg'+(k?" b":"")+'"><h4>'+esc(sn(k))+'</h4>'+field(d,k*2,v[k*2],"Inizio")+field(d,k*2+1,v[k*2+1],"Fine")+'</div>').join("")+
     '<div class="ac2"><button data-copy="'+d+'">Copia giorno precedente</button><button data-clr="'+d+'">Svuota giorno</button></div></div></div></div></div>';
@@ -309,6 +343,9 @@ $("list").addEventListener("click",e=>{
 $("list").addEventListener("change",e=>{const t=e.target;if(t.type!=="time")return;const d=+t.dataset.d,v=get(d);v[+t.dataset.i]=t.value;set(d,v);render()});
 function go(n){cur.m+=n;if(cur.m<0){cur.m=11;cur.y--}if(cur.m>11){cur.m=0;cur.y++}openDay=null;render();window.scrollTo(0,0)}
 $("prev").onclick=()=>go(-1);$("next").onclick=()=>go(1);
+let tx=null,ty=0;const vm=$("vm");
+vm.addEventListener("touchstart",e=>{tx=e.target.closest(".ed,input")?null:e.touches[0].clientX;ty=e.touches[0].clientY},{passive:true});
+vm.addEventListener("touchend",e=>{if(tx==null)return;const dx=e.changedTouches[0].clientX-tx,dy=e.changedTouches[0].clientY-ty;tx=null;if(Math.abs(dx)>90&&Math.abs(dy)<60)go(dx<0?1:-1)});
 
 $("va").addEventListener("click",e=>{
   const o=e.target.closest("[data-open]");
